@@ -4,15 +4,15 @@ extends RigidBody3D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
-
-
+var time:float 
+var targetpos = 0
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Time.get_ticks_msec() <= 3000:
-		const movement := 0.001
-		var targetpos = Time.get_ticks_msec()*movement
+	var movement := 0.16
+	time += delta
+	if time <= 3:
+		targetpos = time+movement
 		global_position = Vector3(targetpos,-6.,8)
-	else:
-		const movement := -0.001
-		var targetpos = Time.get_ticks_msec()*movement
+	if time >= 3 and time <= 6:
+		targetpos = time
 		global_position = Vector3(targetpos,-6.,8)
